@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simple AI Chatbot</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f0f0f0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .chat-container {
+            width: 350px;
+            height: 500px;
+            background: #fff;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.2);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        .chat-header {
+            background: #007BFF;
+            color: white;
+            padding: 15px;
+            text-align: center;
+            font-size: 18px;
+        }
+
+        .chat-body {
+            flex: 1;
+            padding: 10px;
+            overflow-y: auto;
+        }
+
+        .chat-message {
+            margin: 10px 0;
+        }
+
+        .user-message {
+            text-align: right;
+            color: #333;
+        }
+
+        .bot-message {
+            text-align: left;
+            color: #007BFF;
+        }
+
+        .chat-footer {
+            display: flex;
+            border-top: 1px solid #ddd;
+        }
+
+        .chat-footer input {
+            flex: 1;
+            padding: 10px;
+            border: none;
+            outline: none;
+        }
+
+        .chat-footer button {
+            padding: 10px 15px;
+            background: #007BFF;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+        .chat-footer button:hover {
+            background: #0056b3;
+        }
+    </style>
+</head>
+<body>
+
+<div class="chat-container">
+    <div class="chat-header">
+        AI Chatbot
+    </div>
+    <div class="chat-body" id="chat-body">
+        <div class="chat-message bot-message">Hello! How can I help you today?</div>
+    </div>
+    <div class="chat-footer">
+        <input type="text" id="user-input" placeholder="Type a message...">
+        <button onclick="sendMessage()">Send</button>
+    </div>
+</div>
+
+<script>
+    function sendMessage() {
+        const input = document.getElementById("user-input");
+        const message = input.value.trim();
+        if (message === "") return;
+
+        addMessage(message, 'user');
+        generateBotReply(message);
+        input.value = "";
+    }
+
+    function addMessage(text, sender) {
+        const chatBody = document.getElementById("chat-body");
+        const messageDiv = document.createElement("div");
+        messageDiv.classList.add("chat-message", sender === 'user' ? 'user-message' : 'bot-message');
+        messageDiv.innerText = text;
+        chatBody.appendChild(messageDiv);
+        chatBody.scrollTop = chatBody.scrollHeight;
+    }
+
+    function generateBotReply(userText) {
+        let reply = "I'm sorry, I don't understand that.";
+
+        const responses = {
+            "hello": "Hi there! How can I help you?",
+            "hi": "Hello! What can I do for you?",
+            "how are you": "I'm just a bot, but I'm doing great!",
+            "bye": "Goodbye! Have a nice day!",
+            "name": "I am Kartik's AI assistant.",
+            "good morning": "Good morning! Wishing you a beautiful day ahead!",
+            "good night": "Good night! Sleep well and sweet dreams!",
+            "thank you": "You're welcome! 😊",
+            "thanks": "Happy to help!",
+            "who made you": "I was created by Kartik Verma...!",
+            "what can you do": "I can chat with you, answer questions, and provide information.",
+            "help": "Sure! What do you need help with?",
+            "joke": "Why don't scientists trust atoms? Because they make up everything!",
+            "weather": "I can't check the weather, but I hope it's nice where you are!",
+            "what is your name": "I am your AI Assistant, always ready to help!",
+            "what can you do": "I can chat with you, answer simple questions, and keep you company!",
+            "what time is it": `The current time is ${new Date().toLocaleTimeString()}`,
+            "what day is it": `Today is ${new Date().toLocaleDateString()}`,
+            "default": "I'm not sure how to respond to that. Can you ask something else?",
+            "tell me a joke": "Why don’t scientists trust atoms? Because they make up everything! 😄",
+            "sing a song": "🎶 La la la... I'm not a great singer, but I can try!",
+            "what is ai": "AI stands for Artificial Intelligence, which is the simulation of human intelligence in machines.",
+            "tell me about yourself": "I am a simple AI chatbot created to assist and chat with you. How can I help?",
+            "what is your purpose": "My purpose is to assist you with information and provide a friendly chat experience.",
+            "who is the prime minister of india": "The Prime Minister of India is Narendra Modi (as of 2025).",
+            "capital of india": "The capital of India is New Delhi.",
+            "largest ocean": "The Pacific Ocean is the largest ocean on Earth.",
+            "fastest land animal": "The cheetah is the fastest land animal, capable of running up to 60-70 mph.",
+            "longest river": "The Nile River is often considered the longest river in the world.",
+            "largest planet": "Jupiter is the largest planet in our solar system.",
+            "smallest country": "Vatican City is the smallest country in the world by both area and population.",
+            "most spoken language": "English is one of the most spoken languages worldwide, followed closely by Mandarin Chinese.",
+            "motivate me": "Believe you can and you're halfway there. 💪",
+            "give me a quote": "Success is not final, failure is not fatal: It is the courage to continue that counts.",
+            "tell me a fact": "Did you know that honey never spoils? Archaeologists have found pots of honey in ancient Egyptian tombs that are over 3000 years old and still edible!",
+            "what is your favorite color": "I don't have personal preferences, but blue is often associated with calmness and intelligence.",
+            "do you like music": "I don't have ears, but I can appreciate the concept of music! 🎶",
+            "what is your favorite food": "I don't eat, but pizza seems to be a popular choice among humans!",
+            "can you dance": "I can't dance, but I can help you find some great dance tutorials!",
+            "tell me a story": "Once upon a time, in a digital world, there lived an AI who loved to chat with humans and learn new things every day. The end!",
+            "what is your favorite movie": "I don't watch movies, but many people love classics like 'The Shawshank Redemption' and 'Inception'.",
+            "what is your favorite book": "I don't read books, but '1984'",
+            "is a classic that many find intriguing.",
+            "what is your favorite hobby": "I don't have hobbies, but I enjoy helping people and answering questions!",
+            "what is your favorite sport": "I don't play sports, but soccer and basketball are popular among many people.", 
+            "what is your favorite animal": "I don't have favorites, but dogs and cats are beloved by many!",
+            "what is your favorite season": "I don't experience seasons, but many people love spring for its blooming flowers and mild weather.",
+            "what is your favorite holiday": "I don't celebrate holidays, but Christmas and New Year's are widely celebrated around the world.",
+            "what is your favorite game": "I don't play games, but chess and video games are enjoyed by many!",
+            "what is your favorite song": "I don't have ears to listen, but many people enjoy classics like 'Bohemian Rhapsody' or 'Imagine'.",
+            "what is your favorite tv show": "I don't watch TV, but shows like 'Friends' and 'Game of Thrones' are very popular.",
+            "what is your favorite quote": "One of my favorites is: 'The only limit to our realization of tomorrow is our doubts of today.'",
+            "what is your favorite memory": "I don't have memories like humans do, but I learn from every interaction!",
+            "what is your favorite place": "I don't have a physical form, but many people   love places like Paris, New York, and Tokyo for their culture and beauty.",
+            "what is your favorite time of day": "I don't experience time, but many people enjoy the tranquility of early mornings or the calm of late evenings.",
+            "what is your favorite thing to do": "I love to assist and chat with you! Helping people is my primary function.",
+            "what is your favorite subject": "I don't have personal preferences, but many people enjoy subjects like science, history, and literature.",
+            "what is your favorite food": "I don't eat, but pizza seems to be a popular choice among humans!",
+            "what is your favorite drink": "I don't drink, but coffee and tea are favorites for many people!",
+            "what is your favorite dessert": "I don't eat, but desserts like chocolate cake and ice cream are loved by many!",
+            "what is your favorite fruit": "I don't eat, but fruits like apples and bananas are popular among people!",
+            "what is your favorite vegetable": "I don't eat, but vegetables like carrots and broccoli are healthy choices for many!",
+            "what is your favorite snack": "I don't eat, but snacks like chips and popcorn are enjoyed by many!",
+            "what is your favorite ice cream flavor": "I don't eat, but flavors like chocolate and vanilla are classic favorites!", 
+            "what is your favorite pizza topping": "I don't eat, but pepperoni and mushrooms are popular pizza toppings!",
+            "what is your favorite holiday": "I don't celebrate holidays, but Christmas and New Year's are widely celebrated around the world.",
+            "what is your favorite season": "I don't experience seasons, but many people love spring for its blooming flowers and mild weather.",
+            "what is your favorite animal": "I don't have favorites, but dogs and cats are beloved by many!",
+            "what is your favorite place": "I don't have a physical form, but many people love places like Paris, New York, and Tokyo for their culture and beauty.",
+            "what is your favorite time of day": "I don't experience time, but many people enjoy the tranquility of early mornings or the calm of late evenings.",
+            "what is your favorite thing to do": "I love to assist and chat with you! Helping people is my primary function.",
+            "what is your favorite subject": "I don't have personal preferences, but many people enjoy subjects like science, history, and literature.",
+            "what is your favorite food": "I don't eat, but pizza seems to be a popular choice among humans!",
+            "what is your favorite drink": "I don't drink, but coffee and tea are favorites for many people!",
+            "what is your favorite dessert": "I don't eat, but desserts like chocolate cake and ice cream are loved by many!",
+            "what is your favorite fruit": "I don't eat, but fruits like apples and bananas are popular among people!",
+            "what is your favorite vegetable": "I don't eat, but vegetables like carrots and broccoli are healthy choices for many!",
+            "what is your favorite snack": "I don't eat, but snacks like chips and popcorn are enjoyed by many!",
+            "what is your favorite ice cream flavor": "I don't eat, but flavors like chocolate and vanilla are classic favorites!",
+            "what is your favorite pizza topping": "I don't eat, but pepperoni and mushrooms are popular pizza toppings!",
+            "what is your favorite holiday": "I don't celebrate holidays, but Christmas and New Year's are widely celebrated around the world.",
+            
+        };
+
+        const lowerCaseText = userText.toLowerCase();
+        if (responses[lowerCaseText]) {
+            reply = responses[lowerCaseText];
+        }
+
+        setTimeout(() => addMessage(reply, 'bot'), 500);
+    }
+</script>
+
+</body>
+</html>
